@@ -1211,7 +1211,7 @@
                         </div>
                         <div class="contact-text">
                             <h4>Phone</h4>
-                            <a href="tel:0814425394">081 442 5394</a>
+                            <a href="https://wa.me/27814425394" target="_blank">081 442 5394</a>
                         </div>
                     </div>
                     <div class="contact-item">
@@ -1331,7 +1331,7 @@
             <div class="footer-column">
                 <h4>Contact Info</h4>
                 <ul>
-                    <li><a href="tel:0814425394">081 442 5394</a></li>
+                    <li><a href="https://wa.me/27814425394" target="_blank">081 442 5394</a></li>
                     <li><a href="mailto:info@physiocare.co.za">info@physiocare.co.za</a></li>
                     <li>335 Francis Baard St</li>
                     <li>Pretoria CBD</li>
@@ -1397,10 +1397,25 @@
             
             // Get form data
             const formData = new FormData(contactForm);
-            const data = Object.fromEntries(formData);
+            const firstName = formData.get('firstName');
+            const lastName = formData.get('lastName');
+            const email = formData.get('email');
+            const phone = formData.get('phone');
+            const service = formData.get('service');
+            const message = formData.get('message') || 'No additional message';
             
-            // Show success message (in production, send to server)
-            alert('Thank you for your message! We will contact you soon to confirm your appointment.');
+            // Format WhatsApp message
+            const whatsappMessage = `*New Booking Request*%0A%0A*Name:* ${firstName} ${lastName}%0A*Email:* ${email}%0A*Phone:* ${phone}%0A*Service:* ${service}%0A*Message:* ${message}`;
+            
+            // WhatsApp number (081 442 5394 = +27 81 442 5394)
+            const whatsappNumber = '27814425394';
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+            
+            // Open WhatsApp in new tab
+            window.open(whatsappURL, '_blank');
+            
+            // Show success message and reset form
+            alert('Redirecting to WhatsApp to complete your booking...');
             contactForm.reset();
         });
 
